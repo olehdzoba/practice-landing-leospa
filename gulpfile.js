@@ -70,8 +70,8 @@ function scripts() {
             ],
           },
         },
-        webpack
-      )
+        webpack,
+      ),
     )
     .on("error", (err) => {
       this.emit("end");
@@ -89,7 +89,7 @@ function styles() {
       postcss([
         autoprefixer({ grid: "autoplace" }),
         cssnano({ preset: ["default", { discardComments: { removeAll: true } }] }),
-      ])
+      ]),
     )
     .pipe(concat("app.min.css"))
     .pipe(dest("app/css"))
@@ -135,7 +135,7 @@ function deploy() {
       archive: true,
       silent: false,
       compress: true,
-    })
+    }),
   );
 }
 
